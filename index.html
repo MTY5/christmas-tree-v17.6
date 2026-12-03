@@ -526,33 +526,35 @@
     var sc = focal / zz;
     var sx = cx, sy = cy - y1 * sc * zoom;
 
-    var pulse = 0.72 + 0.28 * Math.sin(t * 1.9);
-    var R = 21 * sc * zoom;
+    var pulse = 0.8 + 0.2 * Math.sin(t * 1.9);
+    var R = 24 * sc * zoom;
 
     ctx.globalCompositeOperation = 'lighter';
 
-    var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 1.5);
-    g.addColorStop(0, 'rgba(255,240,200,' + (0.95 * pulse) + ')');
-    g.addColorStop(0.22, 'rgba(255,206,120,' + (0.5 * pulse) + ')');
-    g.addColorStop(0.55, 'rgba(255,170,60,' + (0.12 * pulse) + ')');
-    g.addColorStop(1, 'rgba(255,150,40,0)');
+    var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 1.7);
+    g.addColorStop(0, 'rgba(255,252,235,' + (1 * pulse) + ')');
+    g.addColorStop(0.13, 'rgba(255,236,178,' + (0.92 * pulse) + ')');
+    g.addColorStop(0.34, 'rgba(255,196,96,' + (0.42 * pulse) + ')');
+    g.addColorStop(0.62, 'rgba(255,160,50,' + (0.14 * pulse) + ')');
+    g.addColorStop(1, 'rgba(255,140,30,0)');
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(sx, sy, R * 1.5, 0, 6.2832);
+    ctx.arc(sx, sy, R * 1.7, 0, 6.2832);
     ctx.fill();
 
     // rays
     var rays = 8;
     for (var i = 0; i < rays; i++) {
       var ang = (i / rays) * 6.2832 + t * 0.12;
-      var len = (i % 2 === 0 ? R * 2.4 : R * 1.25) * pulse;
+      var len = (i % 2 === 0 ? R * 3.0 : R * 1.5) * pulse;
       var x2 = sx + Math.cos(ang) * len;
       var y2 = sy + Math.sin(ang) * len;
       var lg = ctx.createLinearGradient(sx, sy, x2, y2);
-      lg.addColorStop(0, 'rgba(255,246,214,' + (0.85 * pulse) + ')');
-      lg.addColorStop(1, 'rgba(255,190,90,0)');
+      lg.addColorStop(0, 'rgba(255,250,226,' + (0.95 * pulse) + ')');
+      lg.addColorStop(0.55, 'rgba(255,214,140,' + (0.5 * pulse) + ')');
+      lg.addColorStop(1, 'rgba(255,180,80,0)');
       ctx.strokeStyle = lg;
-      ctx.lineWidth = 2.2 * sc * zoom;
+      ctx.lineWidth = 2.6 * sc * zoom;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(sx, sy);
@@ -561,9 +563,13 @@
     }
 
     // core
-    ctx.fillStyle = 'rgba(255,255,245,' + (0.95 * pulse) + ')';
+    var cg = ctx.createRadialGradient(sx, sy, 0, sx, sy, R * 0.5);
+    cg.addColorStop(0, 'rgba(255,255,255,' + pulse + ')');
+    cg.addColorStop(0.6, 'rgba(255,247,215,' + (0.95 * pulse) + ')');
+    cg.addColorStop(1, 'rgba(255,230,170,0)');
+    ctx.fillStyle = cg;
     ctx.beginPath();
-    ctx.arc(sx, sy, R * 0.42, 0, 6.2832);
+    ctx.arc(sx, sy, R * 0.5, 0, 6.2832);
     ctx.fill();
   }
 
